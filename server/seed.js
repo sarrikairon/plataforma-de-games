@@ -1,0 +1,116 @@
+import { PrismaClient } from '@prisma/client'
+
+const prisma = new PrismaClient()
+
+const games = [
+  { name: '1-2-Switch', console: 'Nintendo Switch', releaseYear: 2017, metacritic: 58, marketPrice: 199.90 },
+  { name: 'The Legend of Zelda: Breath of the Wild', console: 'Nintendo Switch', releaseYear: 2017, metacritic: 97, marketPrice: 329.90 },
+  { name: 'Snipperclips: Cut it out, together!', console: 'Nintendo Switch', releaseYear: 2017, metacritic: 80, marketPrice: 99.90 },
+  { name: 'Mario Kart 8 Deluxe', console: 'Nintendo Switch', releaseYear: 2017, metacritic: 92, marketPrice: 329.90 },
+  { name: 'ARMS', console: 'Nintendo Switch', releaseYear: 2017, metacritic: 76, marketPrice: 329.90 },
+  { name: 'Splatoon 2', console: 'Nintendo Switch', releaseYear: 2017, metacritic: 83, marketPrice: 329.90 },
+  { name: 'Pokkén Tournament DX', console: 'Nintendo Switch', releaseYear: 2017, metacritic: 78, marketPrice: 329.90 },
+  { name: 'Fire Emblem Warriors', console: 'Nintendo Switch', releaseYear: 2017, metacritic: 72, marketPrice: 329.90 },
+  { name: 'Super Mario Odyssey', console: 'Nintendo Switch', releaseYear: 2017, metacritic: 97, marketPrice: 329.90 },
+  { name: 'Xenoblade Chronicles 2', console: 'Nintendo Switch', releaseYear: 2017, metacritic: 83, marketPrice: 329.90 },
+  { name: 'Kirby Star Allies', console: 'Nintendo Switch', releaseYear: 2018, metacritic: 73, marketPrice: 329.90 },
+  { name: 'Nintendo Labo Toy-Con 01: Variety Kit', console: 'Nintendo Switch', releaseYear: 2018, metacritic: 77, marketPrice: 349.90 },
+  { name: 'Nintendo Labo Toy-Con 02: Robot Kit', console: 'Nintendo Switch', releaseYear: 2018, metacritic: 79, marketPrice: 399.90 },
+  { name: 'Donkey Kong Country: Tropical Freeze', console: 'Nintendo Switch', releaseYear: 2018, metacritic: 84, marketPrice: 329.90 },
+  { name: 'Hyrule Warriors: Definitive Edition', console: 'Nintendo Switch', releaseYear: 2018, metacritic: 79, marketPrice: 329.90 },
+  { name: 'Sushi Striker: The Way of Sushido', console: 'Nintendo Switch', releaseYear: 2018, metacritic: 69, marketPrice: 199.90 },
+  { name: 'Mario Tennis Aces', console: 'Nintendo Switch', releaseYear: 2018, metacritic: 79, marketPrice: 329.90 },
+  { name: 'Pokémon Quest', console: 'Nintendo Switch', releaseYear: 2018, metacritic: 67, marketPrice: 0 },
+  { name: 'Captain Toad: Treasure Tracker', console: 'Nintendo Switch', releaseYear: 2018, metacritic: 80, marketPrice: 199.90 },
+  { name: 'Nintendo Labo Toy-Con 03: Vehicle Kit', console: 'Nintendo Switch', releaseYear: 2018, metacritic: 76, marketPrice: 349.90 },
+  { name: 'Super Mario Party', console: 'Nintendo Switch', releaseYear: 2018, metacritic: 80, marketPrice: 329.90 },
+  { name: 'Pokémon: Let\'s Go, Pikachu!', console: 'Nintendo Switch', releaseYear: 2018, metacritic: 79, marketPrice: 329.90 },
+  { name: 'Pokémon: Let\'s Go, Eevee!', console: 'Nintendo Switch', releaseYear: 2018, metacritic: 76, marketPrice: 329.90 },
+  { name: 'Super Smash Bros. Ultimate', console: 'Nintendo Switch', releaseYear: 2018, metacritic: 93, marketPrice: 329.90 },
+  { name: 'New Super Mario Bros. U Deluxe', console: 'Nintendo Switch', releaseYear: 2019, metacritic: 80, marketPrice: 329.90 },
+  { name: 'Yoshi\'s Crafted World', console: 'Nintendo Switch', releaseYear: 2019, metacritic: 76, marketPrice: 329.90 },
+  { name: 'Boxboy! + Boxgirl!', console: 'Nintendo Switch', releaseYear: 2019, metacritic: 80, marketPrice: 49.90 },
+  { name: 'Nintendo Labo Toy-Con 04: VR Kit', console: 'Nintendo Switch', releaseYear: 2019, metacritic: 80, marketPrice: 399.90 },
+  { name: 'Marvel Ultimate Alliance 3: The Black Order', console: 'Nintendo Switch', releaseYear: 2019, metacritic: 72, marketPrice: 329.90 },
+  { name: 'Fire Emblem: Three Houses', console: 'Nintendo Switch', releaseYear: 2019, metacritic: 89, marketPrice: 329.90 },
+  { name: 'Astral Chain', console: 'Nintendo Switch', releaseYear: 2019, metacritic: 87, marketPrice: 329.90 },
+  { name: 'The Legend of Zelda: Link\'s Awakening', console: 'Nintendo Switch', releaseYear: 2019, metacritic: 87, marketPrice: 329.90 },
+  { name: 'Luigi\'s Mansion 3', console: 'Nintendo Switch', releaseYear: 2019, metacritic: 86, marketPrice: 329.90 },
+  { name: 'Pokémon Sword', console: 'Nintendo Switch', releaseYear: 2019, metacritic: 80, marketPrice: 329.90 },
+  { name: 'Pokémon Shield', console: 'Nintendo Switch', releaseYear: 2019, metacritic: 80, marketPrice: 329.90 },
+  { name: 'Tokyo Mirage Sessions ♯FE Encore', console: 'Nintendo Switch', releaseYear: 2020, metacritic: 80, marketPrice: 329.90 },
+  { name: 'Pokémon Mystery Dungeon: Rescue Team DX', console: 'Nintendo Switch', releaseYear: 2020, metacritic: 66, marketPrice: 329.90 },
+  { name: 'Animal Crossing: New Horizons', console: 'Nintendo Switch', releaseYear: 2020, metacritic: 90, marketPrice: 329.90 },
+  { name: 'Xenoblade Chronicles: Definitive Edition', console: 'Nintendo Switch', releaseYear: 2020, metacritic: 89, marketPrice: 329.90 },
+  { name: '51 Worldwide Games', console: 'Nintendo Switch', releaseYear: 2020, metacritic: 79, marketPrice: 199.90 },
+  { name: 'Paper Mario: The Origami King', console: 'Nintendo Switch', releaseYear: 2020, metacritic: 80, marketPrice: 329.90 },
+  { name: 'Super Mario 3D All-Stars', console: 'Nintendo Switch', releaseYear: 2020, metacritic: 75, marketPrice: 329.90 },
+  { name: 'Super Mario Bros. 35', console: 'Nintendo Switch', releaseYear: 2020, metacritic: null, marketPrice: 0 },
+  { name: 'Pikmin 3 Deluxe', console: 'Nintendo Switch', releaseYear: 2020, metacritic: 84, marketPrice: 329.90 },
+  { name: 'Hyrule Warriors: Age of Calamity', console: 'Nintendo Switch', releaseYear: 2020, metacritic: 78, marketPrice: 329.90 },
+  { name: 'Super Mario 3D World + Bowser\'s Fury', console: 'Nintendo Switch', releaseYear: 2021, metacritic: 89, marketPrice: 329.90 },
+  { name: 'Monster Hunter Rise', console: 'Nintendo Switch', releaseYear: 2021, metacritic: 88, marketPrice: 329.90 },
+  { name: 'New Pokémon Snap', console: 'Nintendo Switch', releaseYear: 2021, metacritic: 80, marketPrice: 329.90 },
+  { name: 'Miitopia', console: 'Nintendo Switch', releaseYear: 2021, metacritic: 69, marketPrice: 249.90 },
+  { name: 'Mario Golf: Super Rush', console: 'Nintendo Switch', releaseYear: 2021, metacritic: 73, marketPrice: 329.90 },
+  { name: 'The Legend of Zelda: Skyward Sword HD', console: 'Nintendo Switch', releaseYear: 2021, metacritic: 81, marketPrice: 329.90 },
+  { name: 'WarioWare: Get It Together!', console: 'Nintendo Switch', releaseYear: 2021, metacritic: 73, marketPrice: 249.90 },
+  { name: 'Metroid Dread', console: 'Nintendo Switch', releaseYear: 2021, metacritic: 88, marketPrice: 329.90 },
+  { name: 'Pokémon Brilliant Diamond', console: 'Nintendo Switch', releaseYear: 2021, metacritic: 73, marketPrice: 329.90 },
+  { name: 'Pokémon Shining Pearl', console: 'Nintendo Switch', releaseYear: 2021, metacritic: 73, marketPrice: 329.90 },
+  { name: 'Big Brain Academy: Brain vs. Brain', console: 'Nintendo Switch', releaseYear: 2021, metacritic: 70, marketPrice: 149.90 },
+  { name: 'Pokémon Legends: Arceus', console: 'Nintendo Switch', releaseYear: 2022, metacritic: 83, marketPrice: 329.90 },
+  { name: 'Kirby and the Forgotten Land', console: 'Nintendo Switch', releaseYear: 2022, metacritic: 87, marketPrice: 329.90 },
+  { name: 'Nintendo Switch Sports', console: 'Nintendo Switch', releaseYear: 2022, metacritic: 70, marketPrice: 249.90 },
+  { name: 'Fire Emblem Warriors: Three Hopes', console: 'Nintendo Switch', releaseYear: 2022, metacritic: 78, marketPrice: 329.90 },
+  { name: 'Xenoblade Chronicles 3', console: 'Nintendo Switch', releaseYear: 2022, metacritic: 89, marketPrice: 329.90 },
+  { name: 'Splatoon 3', console: 'Nintendo Switch', releaseYear: 2022, metacritic: 83, marketPrice: 329.90 },
+  { name: 'Pokémon Scarlet', console: 'Nintendo Switch', releaseYear: 2022, metacritic: 72, marketPrice: 329.90 },
+  { name: 'Pokémon Violet', console: 'Nintendo Switch', releaseYear: 2022, metacritic: 72, marketPrice: 329.90 },
+  { name: 'Fire Emblem Engage', console: 'Nintendo Switch', releaseYear: 2023, metacritic: 78, marketPrice: 329.90 },
+  { name: 'Metroid Prime Remastered', console: 'Nintendo Switch', releaseYear: 2023, metacritic: 94, marketPrice: 199.90 },
+  { name: 'Kirby\'s Return to Dream Land Deluxe', console: 'Nintendo Switch', releaseYear: 2023, metacritic: 77, marketPrice: 329.90 },
+  { name: 'Advance Wars 1+2: Re-Boot Camp', console: 'Nintendo Switch', releaseYear: 2023, metacritic: 82, marketPrice: 329.90 },
+  { name: 'The Legend of Zelda: Tears of the Kingdom', console: 'Nintendo Switch', releaseYear: 2023, metacritic: 96, marketPrice: 329.90 },
+  { name: 'Pikmin 4', console: 'Nintendo Switch', releaseYear: 2023, metacritic: 90, marketPrice: 329.90 },
+  { name: 'Super Mario Bros. Wonder', console: 'Nintendo Switch', releaseYear: 2023, metacritic: 92, marketPrice: 329.90 },
+  { name: 'WarioWare: Move It!', console: 'Nintendo Switch', releaseYear: 2023, metacritic: 77, marketPrice: 249.90 },
+  { name: 'Mario vs. Donkey Kong', console: 'Nintendo Switch', releaseYear: 2024, metacritic: 76, marketPrice: 249.90 },
+  { name: 'Princess Peach: Showtime!', console: 'Nintendo Switch', releaseYear: 2024, metacritic: 76, marketPrice: 329.90 },
+  { name: 'Paper Mario: The Thousand-Year Door', console: 'Nintendo Switch', releaseYear: 2024, metacritic: 87, marketPrice: 329.90 },
+  { name: 'Luigi\'s Mansion 2 HD', console: 'Nintendo Switch', releaseYear: 2024, metacritic: 74, marketPrice: 329.90 },
+  { name: 'Nintendo World Championships: NES Edition', console: 'Nintendo Switch', releaseYear: 2024, metacritic: 63, marketPrice: 149.90 },
+  { name: 'Emio – The Smiling Man: Famicom Detective Club', console: 'Nintendo Switch', releaseYear: 2024, metacritic: 82, marketPrice: 249.90 },
+  { name: 'The Legend of Zelda: Echoes of Wisdom', console: 'Nintendo Switch', releaseYear: 2024, metacritic: 89, marketPrice: 329.90 },
+  { name: 'Super Mario Party Jamboree', console: 'Nintendo Switch', releaseYear: 2024, metacritic: 83, marketPrice: 329.90 },
+  { name: 'Mario & Luigi: Brothership', console: 'Nintendo Switch', releaseYear: 2024, metacritic: 82, marketPrice: 329.90 },
+  { name: 'Donkey Kong Country Returns HD', console: 'Nintendo Switch', releaseYear: 2025, metacritic: 77, marketPrice: 329.90 },
+  { name: 'Xenoblade Chronicles X: Definitive Edition', console: 'Nintendo Switch', releaseYear: 2025, metacritic: 84, marketPrice: 329.90 },
+  { name: 'Pokémon Legends: Z-A', console: 'Nintendo Switch', releaseYear: 2025, metacritic: 78, marketPrice: 329.90 },
+  { name: 'Metroid Prime 4: Beyond', console: 'Nintendo Switch', releaseYear: 2025, metacritic: 89, marketPrice: 329.90 },
+]
+
+async function main() {
+  console.log(`Inserindo ${games.length} jogos...`)
+
+  await prisma.game.deleteMany({})
+
+  const result = await prisma.game.createMany({
+    data: games.map(g => ({
+      name: g.name,
+      console: g.console,
+      releaseYear: g.releaseYear,
+      metacritic: g.metacritic ?? null,
+      marketPrice: g.marketPrice,
+      pricePaid: null,
+      status: 'want',
+      favorite: false,
+    })),
+  })
+
+  console.log(`✓ ${result.count} jogos inseridos com status "want"`)
+}
+
+main()
+  .catch(e => { console.error(e); process.exit(1) })
+  .finally(() => prisma.$disconnect())

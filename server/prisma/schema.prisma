@@ -1,0 +1,23 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = "file:./games.db"
+}
+
+model Game {
+  id            Int      @id @default(autoincrement())
+  name          String
+  console       String
+  coverUrl      String?
+  pricePaid     Float?
+  marketPrice   Float?
+  status        String   @default("want") // "have" | "want"
+  favorite      Boolean  @default(false)
+  releaseYear   Int?
+  metacritic    Int?
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+}
