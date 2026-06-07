@@ -17,11 +17,24 @@ export default function Header({ onAddGame }: HeaderProps) {
     >
       {/* Logo */}
       <div style={{ width: 32, height: 32, flexShrink: 0 }}>
-        <img
-          src="https://www.figma.com/api/mcp/asset/bc421453-a767-4ac8-857f-c216300d3893"
-          alt="logo"
-          style={{ width: '100%', height: '100%', display: 'block' }}
-        />
+        <svg
+          width="32"
+          height="32"
+          viewBox="0 0 32 32"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+          style={{ display: 'block' }}
+          aria-label="logo"
+          role="img"
+        >
+          <rect x="2" y="9" width="28" height="16" rx="8" fill="#5bff8a" />
+          {/* D-pad */}
+          <rect x="8" y="15.5" width="6" height="2" rx="1" fill="#0f0f0f" />
+          <rect x="10" y="13.5" width="2" height="6" rx="1" fill="#0f0f0f" />
+          {/* botões */}
+          <circle cx="21" cy="14.5" r="1.6" fill="#0f0f0f" />
+          <circle cx="24.5" cy="17.5" r="1.6" fill="#0f0f0f" />
+        </svg>
       </div>
 
       {/* Add button */}
@@ -42,11 +55,22 @@ export default function Header({ onAddGame }: HeaderProps) {
         }}
         aria-label="Adicionar jogo"
       >
-        <img
-          src="https://www.figma.com/api/mcp/asset/d138bef2-7314-4b8b-a42c-0174ded6e704"
-          alt="+"
-          style={{ width: 16, height: 16, display: 'block' }}
-        />
+        <svg
+          width="16"
+          height="16"
+          viewBox="0 0 16 16"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+          style={{ display: 'block' }}
+          aria-hidden="true"
+        >
+          <path
+            d="M8 2.5V13.5M2.5 8H13.5"
+            stroke="#0f0f0f"
+            strokeWidth="2"
+            strokeLinecap="round"
+          />
+        </svg>
       </button>
     </header>
   )
